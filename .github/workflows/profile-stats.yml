@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - ".github/workflows/profile-stats.yml"
+      - ".github/scripts/generate_languages.py"
   schedule:
     - cron: "17 0 * * *"
   workflow_dispatch:
@@ -28,18 +29,34 @@ jobs:
           config_output: svg
           base: header, activity, repositories, metadata
 
-      - name: Generate most-used languages
-        uses: lowlighter/metrics@latest
+  refresh-languages:
+    runs-on: ubuntu-latest
+    needs: refresh-stats
+    steps:
+      - name: Check out latest profile repository
+        uses: actions/checkout@v4
         with:
+          ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
-          user: PainQisGod
-          filename: assets/top-languages.svg
-          output_action: commit
-          committer_message: "chore: refresh GitHub language statistics [Skip GitHub Action]"
-          config_output: svg
-          base: ""
-          plugin_languages: yes
-          plugin_languages_sections: most-used
-          plugin_languages_details: percentage
-          plugin_languages_limit: 6
-          plugin_languages_threshold: 0%
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Generate language statistics from GitHub API
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python .github/scripts/generate_languages.py
+
+      - name: Commit updated language card
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/top-languages.svg
+          if git diff --cached --quiet; then
+            echo "Language statistics are already up to date."
+          else
+            git commit -m "chore: refresh GitHub language statistics [skip ci]"
+            git push
+          fi
