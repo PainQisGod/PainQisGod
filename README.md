@@ -52,8 +52,8 @@ PHILOSOPHY   : Jack of all trades, master of none.
 <img src="assets/section-04-signal.svg" alt="04 | GITHUB STATS" width="100%" />
 
 <p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=PainQisGod&show_icons=true&hide_border=true&bg_color=101014&title_color=D33D2B&text_color=C9D1D9&icon_color=D33D2B&ring_color=D33D2B" alt="PainQ's GitHub statistics" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=PainQisGod&layout=compact&hide_border=true&bg_color=101014&title_color=D33D2B&text_color=C9D1D9" alt="Most used languages" />
+  <img height="190" src="assets/github-stats.svg" alt="PainQ's GitHub statistics" />
+  <img height="190" src="assets/top-languages.svg" alt="Most used languages" />
 </p>
 
 ---
