@@ -78,7 +78,7 @@ def collect_languages() -> dict[str, int]:
 
 def render(languages: dict[str, int]) -> str:
     ranked = sorted(languages.items(), key=lambda item: item[1], reverse=True)[:6]
-    total = sum(value for _, value in ranked)
+    total = sum(languages.values())
     width, height = 480, 190
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
