@@ -26,7 +26,7 @@ PainQisGod/
 
 - The banner and section headers are self-contained SVGs; no build tools needed.
 - SVG animation can vary across browsers and GitHub's image rendering. If the falling leaves don't animate, the banner still shows as a static image.
-- The stats cards come from `github-readme-stats.vercel.app`, a third-party service. They can occasionally be unavailable or rate-limited.
+- The GitHub statistics and language cards are generated into `assets/github-stats.svg` and `assets/top-languages.svg` by `.github/workflows/profile-stats.yml` using GitHub Actions. The workflow runs daily and can also be started manually from the Actions tab.
 - Theme colors: crimson `#D33D2B` on dark `#101014`. Keep new badges and cards in the same palette.
 - To change the About text or tech badges, edit `README.md` only.
 - Old leftovers (`night-city.svg`, and `hirara.jpg` if the banner doesn't embed it) can be deleted from `assets/`.
