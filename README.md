@@ -49,12 +49,6 @@ PHILOSOPHY   : Jack of all trades, master of none.
   <img src="https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="VS Code" />
 </p>
 
-<img src="assets/section-04-signal.svg" alt="04 | GITHUB STATS" width="100%" />
-
-<p align="center">
-  <img height="190" src="assets/github-stats.svg" alt="PainQ's GitHub statistics" />
-  <img height="190" src="assets/top-languages.svg" alt="Most used languages" />
-</p>
 
 ---
 
